@@ -1,0 +1,72 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.davidchoimusic/removesound-mcp",
+  "title": "RemoveSound Audio & Video Sound Removal",
+  "description": "Remove or isolate any plain-English sound (wind, barking, music, vocals) from audio and video.",
+  "version": "1.0.0",
+  "websiteUrl": "https://removesound.com/developers/",
+  "icons": [
+    {
+      "src": "https://removesound.com/removesound-icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    },
+    {
+      "src": "https://removesound.com/removesound-icon-192.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "192x192"
+      ]
+    },
+    {
+      "src": "https://removesound.com/removesound-icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/davidchoimusic/removesound-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "removesound-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "REMOVESOUND_API_KEY",
+          "description": "RemoveSound secret key (rs_live_...) from https://removesound.com/developers/",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "placeholder": "rs_live_..."
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://removesound.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer rs_live_<your_key> from https://removesound.com/developers/",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true,
+          "placeholder": "Bearer rs_live_..."
+        }
+      ]
+    }
+  ]
+}

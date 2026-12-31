@@ -1,0 +1,44 @@
+{
+  "name": "removesound-mcp",
+  "version": "1.0.0",
+  "mcpName": "io.github.davidchoimusic/removesound-mcp",
+  "description": "Official Model Context Protocol (MCP) server for RemoveSound (removesound.com): remove or isolate any text-prompted sound (dog barking, wind noise, background music, coughs, vocals, instruments) from audio and video files.",
+  "homepage": "https://removesound.com/developers/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/davidchoimusic/removesound-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/davidchoimusic/removesound-mcp/issues"
+  },
+  "author": "RemoveSound <hello@removesound.com> (https://removesound.com)",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "bin",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "bin": {
+    "removesound-mcp": "./bin/removesound-mcp.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "audio",
+    "video",
+    "sound-removal",
+    "noise-reduction",
+    "voice-isolation",
+    "stem-separation",
+    "vocal-remover",
+    "background-noise",
+    "ai-audio",
+    "removesound"
+  ]
+}

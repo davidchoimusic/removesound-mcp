@@ -1,0 +1,18 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - removesoundApiKey
+    properties:
+      removesoundApiKey:
+        type: string
+        description: RemoveSound API key (rs_live_...) from https://removesound.com/developers/
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['bin/removesound-mcp.mjs'],
+      env: {
+        REMOVESOUND_API_KEY: config.removesoundApiKey
+      }
+    })
