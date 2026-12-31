@@ -21,7 +21,7 @@
     "server.json"
   ],
   "bin": {
-    "removesound-mcp": "./bin/removesound-mcp.mjs"
+    "removesound-mcp": "bin/removesound-mcp.mjs"
   },
   "engines": {
     "node": ">=18.0.0"
