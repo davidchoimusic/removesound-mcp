@@ -1,5 +1,7 @@
 # removesound-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-davidchoimusic-removesound-mcp-b857f4ad/badge.svg)](https://www.tensorblock.co/mcp/servers/github-davidchoimusic-removesound-mcp-b857f4ad)
+
 Official Model Context Protocol (MCP) server for [RemoveSound](https://removesound.com): remove or isolate any plain-English described sound (`dog barking`, `wind noise`, `background music`, `cough`, `keyboard typing`, `siren`, `echo`, `vocals`, `drums`, `bass`, `piano`, `acoustic guitar`) from audio and video files.
 
 Zero external npm dependencies. Supports both **local disk files via stdio (`npx -y removesound-mcp`)** and **zero-install Remote Streamable HTTP (`https://removesound.com/mcp`)**.
