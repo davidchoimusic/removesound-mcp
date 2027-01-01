@@ -1,9 +1,9 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "removesound",
-  "displayName": "RemoveSound",
+  "displayName": "RemoveSound: Remove Background Noise",
   "version": "1.1.0",
-  "description": "Remove or isolate any plain-English sound (wind noise, background music, dog barking, chatter, coughs, echo, vocals, or instruments) from audio and video clips. Remote MCP server at https://removesound.com/mcp with 1-click account sign-in and 1-hour private download links.",
+  "description": "Remove background noise and remove background sounds (wind noise, background music, crowd noise, dog barking, coughs, echo, or instruments) from video and audio recordings while keeping voices clear. Remote MCP server at https://removesound.com/mcp with 1-click account sign-in and 1-hour private download links.",
   "author": {
     "name": "RemoveSound",
     "email": "hello@removesound.com",
@@ -13,14 +13,15 @@
   "repository": "https://github.com/davidchoimusic/removesound-mcp",
   "license": "MIT",
   "keywords": [
-    "mcp",
+    "remove-background-noise",
+    "remove-background-sounds",
+    "background-noise",
+    "noise-remover",
+    "wind-noise",
     "audio",
     "video",
-    "sound-removal",
-    "noise-reduction",
-    "vocal-remover",
-    "stem-separation",
     "podcast",
+    "mcp",
     "removesound"
   ],
   "logo": "assets/removesound-icon-512.png"

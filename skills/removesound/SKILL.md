@@ -10,9 +10,10 @@ Use the `removesound` MCP tools whenever a user wants to clean unwanted noise ou
 ## Available Tools
 
 1. **Remote Streamable HTTP (`https://removesound.com/mcp`):**
-   - `remove_sound`: Removes a prompted sound (`prompt`) from an `audio_url` (or `audio_b64`) and returns a private 1-hour `downloadUrl` for the cleaned stereo WAV or FLAC track (plus `alternateStemDownloadUrl` for the removed stem).
+   - `remove_sound`: Removes a prompted sound (`prompt`) from an `audio_url` (or `audio_b64`). For MP4/MOV/WebM videos, returns a lossless Cleaned Video link (`cleanedVideoDownloadUrl`) with original picture quality alongside stereo WAV/FLAC audio links (`downloadUrl` and `alternateStemDownloadUrl`). Includes **1 free 45-second daily preview cleanup** for OAuth-connected users even at 0 paid minutes.
    - `isolate_sound`: Extracts *only* the prompted sound, voice, or instrument (`prompt`) and returns a private 1-hour `downloadUrl`.
    - `check_balance`: Checks remaining RemoveSound prepaid and monthly subscription minutes on the connected account.
+   - `get_topup_link`: Generates a pre-filled 1-click Stripe Checkout URL (Apple Pay, Google Pay, or card) tied directly to the connected user's account (`pack_30m` $4.99 for 30m, `pack_120m` $14.99 for 120m, `pack_400m` $39.99 for 400m, or `pro_monthly` $8.99/mo for 120m/mo) so credits apply immediately without signing in twice.
 2. **Local Disk CLI (`npx -y removesound-mcp`):**
    - `remove_sound_file` / `isolate_sound_file`: Cleans or isolates sounds directly from a local `input_path` on disk (MP3, WAV, M4A, FLAC, OGG, MP4, MOV, WebM) and writes the finished stereo `.wav` or `.flac` file next to the original.
 
