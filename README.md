@@ -21,7 +21,7 @@ Zero external npm dependencies. Supports both **local disk files via stdio (`npx
 | `check_balance` | Check remaining RemoveSound prepaid and monthly minute credits. |
 
 ### Remote Streamable HTTP (`https://removesound.com/mcp`)
-Exposes `remove_sound`, `isolate_sound`, and `check_balance` directly over HTTPS JSON-RPC 2.0 with zero local installation.
+Exposes `remove_sound`, `isolate_sound`, and `check_balance` directly over HTTPS JSON-RPC 2.0 with zero local installation. Supports **1-click OAuth 2.1 + PKCE sign-in** (Claude.ai Connectors, ChatGPT MCP Apps, Cursor, Grok Bot) as well as `Authorization: Bearer rs_live_...` API keys, and returns temporary **1-hour private download links** (`downloadUrl` and `alternateStemDownloadUrl`) so web chat clients stay fast and compact.
 
 ---
 
@@ -104,7 +104,7 @@ Once connected, ask your AI assistant in plain English:
 
 ## Supported Formats & Quality Modes
 
-- **Input media:** `MP3`, `WAV`, `M4A`, `FLAC`, `OGG`, `MP4`, `MOV`, `WebM` (up to 10 minutes / 45 MB per API call).
+- **Input media:** `MP3`, `WAV`, `M4A`, `FLAC`, `OGG`, `MP4`, `MOV`, `WebM` (up to 5 minutes / 25 MB per synchronous API call, or up to 15 minutes in the Web Studio).
 - **Output audio:** Stereo 16-bit PCM `wav` (default) or lossless `flac`.
 - **Quality tiers (`variant`):** `"standard"` (fast turnaround) or `"hd"` (Studio HD precision, same minute rate).
 - **Billing:** Bills exact clip duration (10-second minimum; 0 seconds billed on failed calls). Non-expiring packs start at $4.99 for 30 minutes at https://removesound.com/pricing/.

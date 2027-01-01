@@ -8,7 +8,7 @@ import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { basename, dirname, extname, join, resolve } from 'node:path'
 import { createInterface } from 'node:readline'
 
-const VERSION = '1.0.0'
+const VERSION = '1.1.0'
 const API_ORIGIN = (process.env.REMOVESOUND_API_ORIGIN || 'https://removesound.com').replace(/\/+$/, '')
 const SUPPORTED_PROTOCOLS = new Set(['2024-11-05', '2025-03-26', '2025-06-18'])
 
@@ -47,7 +47,7 @@ const TOOLS = [
       properties: {
         input_path: {
           type: 'string',
-          description: 'Path to a local audio or video file on disk (MP3, WAV, M4A, FLAC, OGG, MP4, MOV, WebM up to 10 min / 45 MB). Optional if audio_url is provided.',
+          description: 'Path to a local audio or video file on disk (MP3, WAV, M4A, FLAC, OGG, MP4, MOV, WebM up to 2 min WAV / 4 min FLAC / 25 MB). Optional if audio_url is provided.',
         },
         audio_url: {
           type: 'string',
@@ -59,7 +59,11 @@ const TOOLS = [
         },
         output_path: {
           type: 'string',
-          description: 'Optional output file path on disk. Defaults to <input_name>-removed.wav next to input_path (or in current directory for audio_url).',
+          description: 'Optional output file path on disk. Defaults to <input_name>-removed.wav next to input_path (auto-numbered if a file already exists).',
+        },
+        overwrite: {
+          type: 'boolean',
+          description: 'Set true to allow overwriting an existing output_path (never overwrites input_path). Defaults to false.',
         },
         variant: {
           type: 'string',
@@ -78,7 +82,7 @@ const TOOLS = [
       title: 'Remove Sound from Audio or Video File',
       readOnlyHint: false,
       destructiveHint: false,
-      idempotentHint: true,
+      idempotentHint: false,
       openWorldHint: true,
     },
   },
@@ -92,7 +96,7 @@ const TOOLS = [
       properties: {
         input_path: {
           type: 'string',
-          description: 'Path to a local audio or video file on disk (MP3, WAV, M4A, FLAC, OGG, MP4, MOV, WebM up to 10 min / 45 MB). Optional if audio_url is provided.',
+          description: 'Path to a local audio or video file on disk (MP3, WAV, M4A, FLAC, OGG, MP4, MOV, WebM up to 2 min WAV / 4 min FLAC / 25 MB). Optional if audio_url is provided.',
         },
         audio_url: {
           type: 'string',
@@ -104,7 +108,11 @@ const TOOLS = [
         },
         output_path: {
           type: 'string',
-          description: 'Optional output file path on disk. Defaults to <input_name>-isolated.wav next to input_path (or in current directory for audio_url).',
+          description: 'Optional output file path on disk. Defaults to <input_name>-isolated.wav next to input_path (auto-numbered if a file already exists).',
+        },
+        overwrite: {
+          type: 'boolean',
+          description: 'Set true to allow overwriting an existing output_path (never overwrites input_path). Defaults to false.',
         },
         variant: {
           type: 'string',
@@ -123,7 +131,7 @@ const TOOLS = [
       title: 'Isolate Sound or Instrument from Audio or Video File',
       readOnlyHint: false,
       destructiveHint: false,
-      idempotentHint: true,
+      idempotentHint: false,
       openWorldHint: true,
     },
   },
@@ -140,7 +148,7 @@ const TOOLS = [
       readOnlyHint: true,
       destructiveHint: false,
       idempotentHint: true,
-      openWorldHint: true,
+      openWorldHint: false,
     },
   },
 ]
@@ -217,8 +225,8 @@ async function handleCall(id, params) {
       if (!st.isFile()) {
         return sendToolError(id, `Input path is not a regular file: ${resolvedInPath}`)
       }
-      if (st.size > 45 * 1024 * 1024) {
-        return sendToolError(id, `Input file exceeds 45 MB per-call API limit (${(st.size / (1024 * 1024)).toFixed(1)} MB).`)
+      if (st.size > 25 * 1024 * 1024) {
+        return sendToolError(id, `Input file exceeds 25 MB synchronous API limit (${(st.size / (1024 * 1024)).toFixed(1)} MB).`)
       }
       bodyPayload.audio_b64 = readFileSync(resolvedInPath).toString('base64')
     } else {
@@ -255,9 +263,25 @@ async function handleCall(id, params) {
       defaultOutPath = resolve(`${urlStem}-${modeSuffix}${extOut}`)
     }
 
-    const outPath = typeof args.output_path === 'string' && args.output_path.trim()
-      ? resolve(args.output_path.trim())
-      : defaultOutPath
+    const hasExplicitOut = typeof args.output_path === 'string' && args.output_path.trim().length > 0
+    let outPath = hasExplicitOut ? resolve(args.output_path.trim()) : defaultOutPath
+
+    if (resolvedInPath && outPath === resolvedInPath) {
+      return sendToolError(id, 'Refusing to overwrite source input_path. Choose a different output_path.')
+    }
+    if (existsSync(outPath) && args.overwrite !== true) {
+      if (hasExplicitOut) {
+        return sendToolError(
+          id,
+          `Output file already exists at ${outPath}. Pass overwrite: true or choose a new output_path.`,
+        )
+      }
+      const dir = dirname(outPath)
+      const base = basename(outPath, extOut)
+      let n = 2
+      while (existsSync(join(dir, `${base}-${n}${extOut}`))) n++
+      outPath = join(dir, `${base}-${n}${extOut}`)
+    }
 
     const outB64 = name === 'remove_sound_file' ? j.removedWavB64 : j.isolatedWavB64
     writeFileSync(outPath, Buffer.from(outB64, 'base64'))
@@ -279,6 +303,7 @@ async function handleCall(id, params) {
                 promptNormalized: j.promptNormalized,
                 durationSeconds: j.durationSeconds,
                 sampleRate: j.sampleRate,
+                ...(j.truncated ? { truncated: true, warning: j.warning } : {}),
               },
               null,
               2,
